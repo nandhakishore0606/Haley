@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HALEY - Personal AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>HALEY</h1>
+        <p class="subtitle">Your Personal AI Assistant</p>
+
+        <div class="voice-panel">
+
+            <!-- Centered Haley Portrait -->
+            <div style="
+                display: flex;
+                justify-content: center;
+                margin: 25px 0;
+            ">
+                <img
+                    id="haley-sprite"
+                    src="assets/haley.png"
+                    alt="Haley portrait"
+                    style="
+                        width: 128px;
+                        height: 128px;
+                        object-fit: contain;
+                        image-rendering: pixelated;
+                    "
+                >
+            </div>
+
+            <!-- Centered Chat Message -->
+            <div style="
+                text-align: center;
+                background: #292d40;
+                border: 2px solid #ffb6c8;
+                border-radius: 14px;
+                padding: 20px;
+                margin-bottom: 20px;
+            ">
+                <strong style="color: #ffb6c8;">HALEY</strong>
+
+                <p
+                    class="message"
+                    id="haley-message"
+                    style="color: white; margin-top: 10px;"
+                >
+                    Hello! I'm HALEY. Ready to talk?
+                </p>
+            </div>
+
+            <div class="voice-status" id="voice-status">
+                <span class="status-dot"></span>
+                Not connected
+            </div>
+
+            <button id="connect-button">
+                Connect to Haley
+            </button>
+
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
