@@ -69,12 +69,6 @@ function startWaveform(track) {
         if (speaking !== haleySpeaking) {
             haleySpeaking = speaking;
             if (connected) setStatus(speaking ? "Speaking..." : (micEnabled ? "Listening..." : "Connected - Microphone OFF"));
-            if (speaking && !talkTimer) {
-                let flip = false;
-                talkTimer = setInterval(() => { flip = !flip; setExpression(flip ? "blink" : expressionFor(haleyMessage.textContent)); }, 320);
-            } else if (!speaking && talkTimer) {
-                clearInterval(talkTimer); talkTimer = null; setExpression("neutral");
-            }
         }
     }
     draw();
