@@ -33,6 +33,34 @@ if (haleySprite) {
 const connectButton = document.getElementById("connect-button");
 const voiceStatus = document.getElementById("voice-status");
 const haleyMessage = document.getElementById("haley-message");
+const waveformBars = document.querySelectorAll("#waveform span");
+let audioContext = null;
+let analyser = null;
+let waveformRunning = false;
+
+function startWaveform(track) {
+    if (!track.mediaStreamTrack || waveformRunning) return;
+    audioContext = audioContext || new AudioContext();
+    analyser = audioContext.createAnalyser();
+    analyser.fftSize = 256;
+    analyser.smoothingTimeConstant = 0.75;
+    const source = audioContext.createMediaStreamSource(
+        new MediaStream([track.mediaStreamTrack])
+    );
+    source.connect(analyser);
+    waveformRunning = true;
+
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    function draw() {
+        requestAnimationFrame(draw);
+        analyser.getByteFrequencyData(data);
+        waveformBars.forEach((bar, i) => {
+            const value = data[4 + i * 4] / 255;
+            bar.style.transform = `scaleY(${1 + value * 4})`;
+        });
+    }
+    draw();
+}
 
 // =====================================
 // LIVEKIT ROOM
@@ -96,6 +124,7 @@ room.on(RoomEvent.TrackSubscribed, (track, publication, participant) => {
             voiceStatus.textContent = "Click the page to enable audio";
         });
 
+        startWaveform(track);
         console.log("HALEY audio connected!");
     }
 });

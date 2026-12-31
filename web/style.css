@@ -99,3 +99,19 @@
 #connect-button:hover {
     background: #ffc9d6;
 }
+.waveform {
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin: 6px 0 2px;
+}
+.waveform span {
+    width: 5px;
+    height: 8px;
+    border-radius: 999px;
+    background: #ffb6c8;
+    transform-origin: center;
+    transition: transform 70ms linear;
+}
