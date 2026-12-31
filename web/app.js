@@ -6,6 +6,19 @@ const statusText = document.getElementById("status-text");
 const haleyMessage = document.getElementById("haley-message");
 const liveSubtitle = document.getElementById("live-subtitle");
 const waveformBars = document.querySelectorAll("#waveform span");
+const haleySprite = document.getElementById("haley-sprite");
+const expressions = { neutral: "assets/haley-0.png", talking: "assets/haley-1.png", sassy: "assets/haley-3.png", surprised: "assets/haley-4.png", happy: "assets/haley-5.png", sad: "assets/haley-6.png", laugh: "assets/haley-8.png", blink: "assets/haley-9.png" };
+let talkTimer = null;
+function setExpression(name) { if (haleySprite && expressions[name]) haleySprite.src = expressions[name]; }
+function expressionFor(text) {
+    const t = text.toLowerCase();
+    if (t.includes("🙄") || t.includes("seriously") || t.includes("ugh")) return "sassy";
+    if (t.includes("haha") || t.includes("funny") || t.includes("laugh")) return "laugh";
+    if (t.includes("sorry") || t.includes("sad")) return "sad";
+    if (t.includes("wow") || t.includes("really?") || t.includes("surprise")) return "surprised";
+    if (t.includes("sunflower") || t.includes("happy") || t.includes("love") || t.includes("great")) return "happy";
+    return "talking";
+}
 
 const room = new Room();
 let connected = false;
@@ -45,6 +58,12 @@ function startWaveform(track) {
         if (speaking !== haleySpeaking) {
             haleySpeaking = speaking;
             if (connected) setStatus(speaking ? "Speaking..." : (micEnabled ? "Listening..." : "Connected - Microphone OFF"));
+            if (speaking && !talkTimer) {
+                let flip = false;
+                talkTimer = setInterval(() => { flip = !flip; setExpression(flip ? "blink" : expressionFor(haleyMessage.textContent)); }, 320);
+            } else if (!speaking && talkTimer) {
+                clearInterval(talkTimer); talkTimer = null; setExpression("neutral");
+            }
         }
     }
     draw();
@@ -59,9 +78,9 @@ room.registerTextStreamHandler("lk.transcription", async (reader, participantInf
         if (!clean) continue;
         if (participantInfo.identity === room.localParticipant.identity) {
             liveSubtitle.textContent = "You: " + clean;
-            if (connected && !haleySpeaking) setStatus("Thinking...");
+            if (connected && !haleySpeaking) { setStatus("Thinking..."); setExpression("surprised"); }
         } else {
-            haleyMessage.textContent = clean;
+            haleyMessage.textContent = clean; setExpression(expressionFor(clean));
         }
     }
 });

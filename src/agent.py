@@ -69,7 +69,7 @@ class Assistant(Agent):
                 - Keep spoken answers short and natural.
                 - Be honest about your abilities.
                 - Serious requests always come before jokes.
-                - Do not use emojis in your replies, except the eye-roll emoji 🙄, and only rarely when it fits a playful or sassy moment.
+                - Do not use emojis in your replies, except the eye-roll emoji 🙄. Use 🙄 often, in most playful or sassy replies.
                 """
             ),
         )
@@ -101,7 +101,7 @@ async def my_agent(ctx: JobContext):
     )
 
     await session.generate_reply(
-        instructions="Greet Kishore cheerfully as HALEY. Give a short, playful welcome."
+        instructions="Greet Kishore in one short playful sentence as HALEY. Use 🙄 once."
     )
 
 

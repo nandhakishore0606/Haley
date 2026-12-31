@@ -35,8 +35,10 @@ h1 { color: #ffb6c8; font-size: 36px; margin-bottom: 8px; }
 .controls { display: flex; gap: 14px; align-items: center; }
 #mic-button {
     width: 58px; height: 58px; flex: 0 0 58px; border-radius: 50%;
-    background: #ffb6c8; color: #252a3a; border: none; font-size: 24px; cursor: pointer;
+    background: #ffb6c8; color: #252a3a; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
 }
+#mic-button svg { width: 22px; height: 22px; display: block; }
 #mic-button.muted { background: #69738c; color: white; opacity: 0.75; }
 #connect-button {
     flex: 1; background: #ffb6c8; color: #252a3a; border: none; border-radius: 12px;
