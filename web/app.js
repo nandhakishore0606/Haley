@@ -16,8 +16,8 @@ function setExpression(name) {
     if (!haleySprite || !haleySpriteNext || !expressions[name] || currentExpression === expressions[name]) return;
     currentExpression = expressions[name];
     haleySpriteNext.src = currentExpression;
-    requestAnimationFrame(() => { haleySpriteNext.style.opacity = "1"; });
-    setTimeout(() => { haleySprite.src = currentExpression; haleySpriteNext.style.opacity = "0"; }, 460);
+    requestAnimationFrame(() => { haleySpriteNext.style.opacity = "1"; haleySpriteNext.style.transform = "scale(1)"; });
+    setTimeout(() => { haleySprite.src = currentExpression; haleySpriteNext.style.opacity = "0"; haleySpriteNext.style.transform = "scale(0.985)"; }, 920);
 }
 function expressionFor(text) {
     const t = text.toLowerCase();

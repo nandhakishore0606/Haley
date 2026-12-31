@@ -12,7 +12,7 @@ h1 { color: #ffb6c8; font-size: 36px; margin-bottom: 8px; }
 .voice-panel { margin-top: 25px; }
 .portrait-wrap { position: relative; width: 160px; height: 160px; margin: 25px auto; }
 #haley-sprite, #haley-sprite-next { position: absolute; inset: 0; width: 160px; height: 160px; object-fit: contain; }
-#haley-sprite-next { opacity: 0; transition: opacity 450ms ease; }
+#haley-sprite-next { opacity: 0; transform: scale(0.985); transition: opacity 900ms ease-in-out, transform 900ms ease-in-out; }
 .dialogue-box {
     text-align: center; background: #292d40; border-radius: 14px;
     padding: 20px; margin-bottom: 8px; max-height: 220px; overflow-y: auto;
