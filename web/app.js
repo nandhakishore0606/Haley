@@ -9,7 +9,12 @@ const waveformBars = document.querySelectorAll("#waveform span");
 const haleySprite = document.getElementById("haley-sprite");
 const expressions = { neutral: "assets/haley-0.png", talking: "assets/haley-1.png", sassy: "assets/haley-3.png", surprised: "assets/haley-4.png", happy: "assets/haley-5.png", sad: "assets/haley-6.png", laugh: "assets/haley-8.png", blink: "assets/haley-9.png" };
 let talkTimer = null;
-function setExpression(name) { if (haleySprite && expressions[name]) haleySprite.src = expressions[name]; }
+Object.values(expressions).forEach(src => { const i = new Image(); i.src = src; });
+function setExpression(name) {
+    if (!haleySprite || !expressions[name] || haleySprite.src.endsWith(expressions[name])) return;
+    haleySprite.style.opacity = "0.35";
+    setTimeout(() => { haleySprite.src = expressions[name]; haleySprite.onload = () => { haleySprite.style.opacity = "1"; }; }, 90);
+}
 function expressionFor(text) {
     const t = text.toLowerCase();
     if (t.includes("🙄") || t.includes("seriously") || t.includes("ugh")) return "sassy";

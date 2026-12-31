@@ -11,7 +11,7 @@ h1 { color: #ffb6c8; font-size: 36px; margin-bottom: 8px; }
 .subtitle { color: #e4e7ef; }
 .voice-panel { margin-top: 25px; }
 .portrait-wrap { display: flex; justify-content: center; margin: 25px 0; }
-#haley-sprite { width: 128px; height: 128px; object-fit: contain; image-rendering: pixelated; }
+#haley-sprite { width: 160px; height: 160px; object-fit: cover; border-radius: 12px; transition: opacity 180ms ease; }
 .dialogue-box {
     text-align: center; background: #292d40; border-radius: 14px;
     padding: 20px; margin-bottom: 8px; max-height: 220px; overflow-y: auto;
