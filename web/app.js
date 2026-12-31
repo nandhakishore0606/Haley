@@ -7,7 +7,7 @@ const haleyMessage = document.getElementById("haley-message");
 const liveSubtitle = document.getElementById("live-subtitle");
 const waveformBars = document.querySelectorAll("#waveform span");
 const haleySprite = document.getElementById("haley-sprite");
-const expressions = { neutral: "assets/haley-0.png", talking: "assets/haley-1.png", sassy: "assets/haley-3.png", surprised: "assets/haley-4.png", happy: "assets/haley-5.png", sad: "assets/haley-6.png", laugh: "assets/haley-8.png", blink: "assets/haley-9.png" };
+const expressions = { neutral: "assets/haley-1.png", talking: "assets/haley-1.png", happy: "assets/haley-5.png", surprised: "assets/haley-4.png", sassy: "assets/haley-9.png", sad: "assets/haley-6.png", laugh: "assets/haley-5.png", blink: "assets/haley-1.png" };
 let talkTimer = null;
 Object.values(expressions).forEach(src => { const i = new Image(); i.src = src; });
 const haleySpriteNext = document.getElementById("haley-sprite-next");
