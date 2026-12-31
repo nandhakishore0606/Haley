@@ -10,10 +10,16 @@ const haleySprite = document.getElementById("haley-sprite");
 const expressions = { neutral: "assets/haley-0.png", talking: "assets/haley-1.png", sassy: "assets/haley-3.png", surprised: "assets/haley-4.png", happy: "assets/haley-5.png", sad: "assets/haley-6.png", laugh: "assets/haley-8.png", blink: "assets/haley-9.png" };
 let talkTimer = null;
 Object.values(expressions).forEach(src => { const i = new Image(); i.src = src; });
+const haleySpriteNext = document.getElementById("haley-sprite-next");
+let currentExpression = expressions.neutral;
 function setExpression(name) {
-    if (!haleySprite || !expressions[name] || haleySprite.src.endsWith(expressions[name])) return;
-    haleySprite.style.opacity = "0.35";
-    setTimeout(() => { haleySprite.src = expressions[name]; haleySprite.onload = () => { haleySprite.style.opacity = "1"; }; }, 90);
+    if (!haleySprite || !haleySpriteNext || !expressions[name] || currentExpression === expressions[name]) return;
+    currentExpression = expressions[name];
+    haleySpriteNext.src = currentExpression;
+    haleySpriteNext.onload = () => {
+        haleySpriteNext.style.opacity = "1";
+        setTimeout(() => { haleySprite.src = currentExpression; haleySpriteNext.style.opacity = "0"; }, 460);
+    };
 }
 function expressionFor(text) {
     const t = text.toLowerCase();
