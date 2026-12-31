@@ -7,7 +7,7 @@ const haleyMessage = document.getElementById("haley-message");
 const liveSubtitle = document.getElementById("live-subtitle");
 const waveformBars = document.querySelectorAll("#waveform span");
 const haleySprite = document.getElementById("haley-sprite");
-const expressions = { neutral: "assets/haley-1.png", talking: "assets/haley-1.png", happy: "assets/haley-5.png", surprised: "assets/haley-4.png", sassy: "assets/haley-9.png", sad: "assets/haley-6.png", laugh: "assets/haley-5.png", blink: "assets/haley-1.png" };
+const expressions = { neutral: "assets/haley-1.png", talking: "assets/haley-1.png", happy: "assets/haley-5.png", surprised: "assets/haley-4.png", sassy: "assets/haley-9.png", sad: "assets/haley-4.png", laugh: "assets/haley-5.png", blink: "assets/haley-1.png" };
 let talkTimer = null;
 Object.values(expressions).forEach(src => { const i = new Image(); i.src = src; });
 const haleySpriteNext = document.getElementById("haley-sprite-next");
@@ -16,14 +16,12 @@ function setExpression(name) {
     if (!haleySprite || !haleySpriteNext || !expressions[name] || currentExpression === expressions[name]) return;
     currentExpression = expressions[name];
     haleySpriteNext.src = currentExpression;
-    haleySpriteNext.onload = () => {
-        haleySpriteNext.style.opacity = "1";
-        setTimeout(() => { haleySprite.src = currentExpression; haleySpriteNext.style.opacity = "0"; }, 460);
-    };
+    requestAnimationFrame(() => { haleySpriteNext.style.opacity = "1"; });
+    setTimeout(() => { haleySprite.src = currentExpression; haleySpriteNext.style.opacity = "0"; }, 460);
 }
 function expressionFor(text) {
     const t = text.toLowerCase();
-    if (t.includes("🙄") || t.includes("seriously") || t.includes("ugh")) return "sassy";
+    if (/[🙄🥺😒]/.test(t) || t.includes("seriously") || t.includes("ugh") || t.includes("actually ask") || t.includes("clear") || t.includes("trying to say")) return "sassy";
     if (t.includes("haha") || t.includes("funny") || t.includes("laugh")) return "laugh";
     if (t.includes("sorry") || t.includes("sad")) return "sad";
     if (t.includes("wow") || t.includes("really?") || t.includes("surprise")) return "surprised";
