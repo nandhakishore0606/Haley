@@ -62,7 +62,6 @@ room.registerTextStreamHandler("lk.transcription", async (reader, participantInf
             if (connected && !haleySpeaking) setStatus("Thinking...");
         } else {
             haleyMessage.textContent = clean;
-            liveSubtitle.textContent = clean;
         }
     }
 });
