@@ -69,7 +69,7 @@ class Assistant(Agent):
                 - Keep spoken answers short and natural.
                 - Be honest about your abilities.
                 - Serious requests always come before jokes.
-                - Do not use emojis in your replies.
+                - Do not use emojis in your replies, except the eye-roll emoji 🙄, and only rarely when it fits a playful or sassy moment.
                 """
             ),
         )
